@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amazon | Security Check</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Cloudflare Turnstile -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #0072B5;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 200px;
+            margin: 0 auto 30px auto;
+            display: block;
+        }
+
+        .submit-button {
+            padding: 12px 30px;
+            font-size: 18px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: not-allowed;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+            opacity: 0.6;
+        }
+
+        .submit-button.active {
+            cursor: pointer;
+            opacity: 1;
+        }
+
+        .submit-button.active:hover {
+            background-color: #0052a3;
+        }
+
+        .status {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .success-status {
+            color: green;
+            font-weight: bold;
+        }
+
+        .cf-turnstile iframe {
+            background-color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="a.png" alt="Logo" class="logo">
+    <h2>Security Verification</h2>
+    <p>Please complete the verification <br> to continue to your account.</p>
+
+    <form id="verifyForm" onsubmit="event.preventDefault(); handleVerification();">
+        <div class="cf-turnstile"
+             data-sitekey="0x4AAAAAABhuYi4go1YY-2AE"
+             data-theme="light"
+             data-callback="turnstileCallback">
+        </div>
+
+        <input id="continueBtn" class="submit-button" type="submit" value="Verify and Continue" disabled>
+        <p id="status" class="status"></p>
+    </form>
+</div>
+
+<script>
+    let isVerified = false;
+
+    function turnstileCallback(token) {
+        isVerified = true;
+        const statusEl = document.getElementById('status');
+        const btn = document.getElementById('continueBtn');
+        statusEl.textContent = "Verification successful! Click to proceed.";
+        statusEl.classList.add('success-status');
+        btn.classList.add('active');
+        btn.disabled = false;
+        btn.style.cursor = "pointer";
+    }
+
+    function handleVerification() {
+        const statusEl = document.getElementById('status');
+        const btn = document.getElementById('continueBtn');
+
+        if (!isVerified) {
+            statusEl.textContent = "Please complete the CAPTCHA first.";
+            statusEl.style.color = "red";
+            return;
+        }
+
+        btn.value = "Processing...";
+        btn.disabled = true;
+        btn.classList.remove('active');
+
+        setTimeout(() => {
+            window.location.href = "page.php";
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>

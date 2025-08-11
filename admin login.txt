@@ -1,0 +1,6 @@
+access to admin panel throw yourdomain/pagefoler/auth/admin
+
+user admin
+
+
+pass 12346
